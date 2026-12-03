@@ -1,0 +1,22 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import { config } from './config.js';
+import { requireApiKey } from './security/auth.js';
+import api from './routes/api.js';
+import oauth from './routes/oauth.js';
+import { handleMcp } from './mcp/server.js';
+import { audit } from './core/audit.js';
+
+const app=express();
+app.disable('x-powered-by');
+app.use(helmet({contentSecurityPolicy:false}));
+app.use(cors({origin:false}));
+app.use(express.json({limit:'2mb'}));
+app.get('/health',(req,res)=>res.json({ok:true,service:'youtube-multi-agent-automation',version:'2.0.0',time:new Date().toISOString()}));
+app.get('/docs',(req,res)=>res.type('text').send('YouTube Multi-Agent Automation v2. See README.md and docs/API.md.'));
+app.use('/oauth',oauth);
+app.use('/api',requireApiKey,api);
+app.post('/mcp',requireApiKey,async(req,res,next)=>{try{await handleMcp(req,res);}catch(e){next(e);}});
+app.use((err,req,res,next)=>{console.error(err);audit('error',{message:err.message,path:req.path}).catch(()=>{});res.status(400).json({error:err.message||'Request failed'});});
+app.listen(config.port,config.host,()=>console.log(`YouTube Multi-Agent Automation listening on ${config.host}:${config.port}`));
