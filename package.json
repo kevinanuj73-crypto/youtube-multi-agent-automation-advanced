@@ -1,0 +1,26 @@
+{
+  "name": "youtube-multi-agent-automation-advanced",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "mcp": "node src/mcp/stdio.js",
+    "render": "node scripts/render-video.js",
+    "test": "node --test",
+    "check": "node scripts/check-config.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "googleapis": "^144.0.0",
+    "helmet": "^8.1.0",
+    "zod": "^3.25.76"
+  }
+}
