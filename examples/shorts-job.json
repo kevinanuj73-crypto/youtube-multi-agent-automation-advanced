@@ -1,0 +1,28 @@
+{
+  "output": "output/hindi-short.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "scenes": [
+    {
+      "type": "image",
+      "src": "uploads/scene-01.jpg",
+      "duration": 5,
+      "motion": true
+    },
+    {
+      "type": "video",
+      "src": "uploads/scene-02.mp4",
+      "duration": 7
+    },
+    {
+      "type": "image",
+      "src": "uploads/scene-03.jpg",
+      "duration": 6,
+      "motion": true
+    }
+  ],
+  "voiceover": "uploads/hindi-voiceover.wav",
+  "music": "uploads/background-music.mp3",
+  "subtitles": "uploads/hindi-captions.srt"
+}
