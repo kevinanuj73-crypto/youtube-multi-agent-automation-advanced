@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: youtube-multi-agent-automation
@@ -15,6 +16,10 @@ services:
         value: 22
       - key: DATA_DIR
         value: /opt/render/project/src/data
+      - key: UPLOAD_DIR
+        value: /opt/render/project/src/data/uploads
+      - key: OUTPUT_DIR
+        value: /opt/render/project/src/data/output
       - key: API_KEY
         sync: false
       - key: AI_BASE_URL
@@ -35,3 +40,4 @@ services:
         value: "false"
       - key: ALLOW_VIDEO_UPLOAD
         value: "false"
+        
