@@ -3,8 +3,8 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { config } from './config.js';
 import { requireApiKey } from './security/auth.js';
-import api from './routes/api.js';
-import oauth from './routes/oauth.js';
+import api from './route/api.js';
+import oauth from './route/oauth.js';
 import { handleMcp } from './mcp/server.js';
 import { audit } from './core/audit.js';
 
