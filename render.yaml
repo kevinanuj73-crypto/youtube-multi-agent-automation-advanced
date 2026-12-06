@@ -3,23 +3,19 @@ services:
   - type: web
     name: youtube-multi-agent-automation
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
-    disk:
-      name: youtube-agent-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22
       - key: DATA_DIR
-        value: /opt/render/project/src/data
+        value: ./data
       - key: UPLOAD_DIR
-        value: /opt/render/project/src/data/uploads
+        value: ./uploads
       - key: OUTPUT_DIR
-        value: /opt/render/project/src/data/output
+        value: ./output
       - key: API_KEY
         sync: false
       - key: AI_BASE_URL
