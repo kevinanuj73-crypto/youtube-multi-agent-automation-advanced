@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "sample-hindi-short",
+  "title": "हिंदी Shorts टेस्ट",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "intro",
+      "headline": "नमस्ते दोस्तों",
+      "narration": "नमस्ते दोस्तों, यह एक टेस्ट वीडियो है",
+      "durationSeconds": 3,
+      "background": { "type": "gradient", "colors": ["#1b1b3a", "#693668"], "angleDeg": 160 }
+    },
+    {
+      "id": "conjuncts",
+      "headline": "क्षत्रिय, श्रेष्ठ, ज्ञान, प्रश्न",
+      "narration": "संयुक्ताक्षर जैसे क्षत्रिय श्रेष्ठ ज्ञान और प्रश्न सही दिखने चाहिए",
+      "durationSeconds": 4,
+      "background": { "type": "gradient", "colors": ["#0b3d2e", "#1d6f5a"], "angleDeg": 200 }
+    },
+    {
+      "id": "mixed",
+      "headline": "Hindi + English मिक्स टेक्स्ट",
+      "narration": "यह Shorts का टेस्ट है, कोई तथ्य नहीं बताया गया",
+      "durationSeconds": 3,
+      "background": { "type": "gradient", "colors": ["#3a1c1c", "#a3472b"], "angleDeg": 120 }
+    }
+  ],
+  "captions": { "mode": "auto-from-narration" }
+}
