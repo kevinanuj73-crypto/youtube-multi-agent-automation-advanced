@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -51,4 +52,8 @@ jobs:
       - name: Run Remotion MP4 render test
         working-directory: remotion
         run: npm run test:render
+
+      - name: Test spec-based Remotion renderer
+        working-directory: remotion
+        run: npm run render:spec -- examples/sample-spec.json out/spec-test.mp4
         
