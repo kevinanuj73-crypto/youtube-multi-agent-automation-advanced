@@ -1,7 +1,8 @@
+
 {
   "name": "youtube-shorts-remotion",
   "version": "0.1.0",
-  "description": "Isolated Remotion package: 9:16 Hindi YouTube Shorts (standalone; not wired into the MCP server or agents)",
+  "description": "Isolated Remotion package: 9:16 Hindi YouTube Shorts",
   "private": true,
   "license": "UNLICENSED",
   "engines": {
@@ -14,6 +15,7 @@
     "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test spec/*.spec.ts",
     "test:render": "node scripts/render-smoke.mjs",
     "render:spec": "node scripts/render-spec.mjs",
+    "worker": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/worker.mjs",
     "still": "remotion still HindiShort out/frame.png --props=examples/sample-spec.json",
     "render": "remotion render HindiShort out/short.mp4 --codec=h264 --props=examples/sample-spec.json",
     "check:skills": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-skill-links.ts"
