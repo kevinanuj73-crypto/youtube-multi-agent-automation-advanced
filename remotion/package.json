@@ -1,0 +1,41 @@
+{
+  "name": "youtube-shorts-remotion",
+  "version": "0.1.0",
+  "description": "Isolated Remotion package: 9:16 Hindi YouTube Shorts (standalone; not wired into the MCP server or agents)",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src spec && tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test spec/*.spec.ts",
+    "test:render": "node scripts/render-smoke.mjs",
+    "still": "remotion still HindiShort out/frame.png --props=examples/sample-spec.json",
+    "render": "remotion render HindiShort out/short.mp4 --codec=h264 --props=examples/sample-spec.json",
+    "check:skills": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-skill-links.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/captions": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}
