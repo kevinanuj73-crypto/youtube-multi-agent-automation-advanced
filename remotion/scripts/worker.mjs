@@ -76,6 +76,7 @@ const server = http.createServer(async (req, res) => {
 
   rendering = true;
   let outputPath;
+  let streaming = false;
 
   try {
     const body = await readBody(req);
@@ -116,12 +117,16 @@ const server = http.createServer(async (req, res) => {
 
     const stream = fs.createReadStream(outputPath);
 
-    stream.on("error", () => res.destroy());
+    stream.on("error", () => {
+      res.destroy();
+    });
 
     stream.on("close", () => {
       fs.promises.unlink(outputPath).catch(() => {});
+      rendering = false;
     });
 
+    streaming = true;
     stream.pipe(res);
   } catch (error) {
     if (outputPath) {
@@ -139,7 +144,9 @@ const server = http.createServer(async (req, res) => {
       }));
     }
   } finally {
-    rendering = false;
+    if (!streaming) {
+      rendering = false;
+    }
   }
 });
 
