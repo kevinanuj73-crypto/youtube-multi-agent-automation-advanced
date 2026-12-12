@@ -1,4 +1,3 @@
-
 {
   "name": "youtube-shorts-remotion",
   "version": "0.1.0",
@@ -14,6 +13,7 @@
     "lint": "eslint src spec && tsc --noEmit",
     "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test spec/*.spec.ts",
     "test:render": "node scripts/render-smoke.mjs",
+    "build": "node scripts/build.mjs",
     "render:spec": "node scripts/render-spec.mjs",
     "worker": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/worker.mjs",
     "still": "remotion still HindiShort out/frame.png --props=examples/sample-spec.json",
