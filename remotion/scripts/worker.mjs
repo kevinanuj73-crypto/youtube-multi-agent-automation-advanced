@@ -1,10 +1,10 @@
+
 import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { parseShortSpec } from "../src/lib/spec.ts";
 
@@ -16,12 +16,12 @@ const root = path.resolve(
 const port = Number(process.env.PORT || 3001);
 const token = process.env.REMOTION_WORKER_TOKEN;
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE;
+const serveUrl = path.join(root, "build");
 
 if (!token) {
   throw new Error("REMOTION_WORKER_TOKEN is required");
 }
 
-let serveUrl;
 let rendering = false;
 
 function isAuthorized(req) {
@@ -150,18 +150,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-async function start() {
-  serveUrl = await bundle({
-    entryPoint: path.join(root, "src/index.ts"),
-    publicDir: path.join(root, "public"),
-  });
-
-  server.listen(port, "0.0.0.0", () => {
-    console.log(`Remotion Worker listening on port ${port}`);
-  });
-}
-
-start().catch((error) => {
-  console.error(error);
-  process.exit(1);
+server.listen(port, "0.0.0.0", () => {
+  console.log(`Remotion Worker listening on port ${port}`);
 });
