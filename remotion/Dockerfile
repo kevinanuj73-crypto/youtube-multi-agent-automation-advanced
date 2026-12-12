@@ -32,6 +32,9 @@ COPY . .
 ENV NODE_ENV=production
 ENV REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
 
+RUN npm run build
+
 EXPOSE 3001
 
 CMD ["npm", "run", "worker"]
+
