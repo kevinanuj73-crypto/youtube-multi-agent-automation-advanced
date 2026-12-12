@@ -104,6 +104,7 @@ const server = http.createServer(async (req, res) => {
       codec: "h264",
       outputLocation: outputPath,
       inputProps: spec,
+      concurrency: 1,
       ...browserOptions,
     });
 
