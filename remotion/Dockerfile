@@ -3,7 +3,6 @@ FROM node:22-bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
-    chromium \
     ca-certificates \
     fonts-noto-core \
     libnss3 \
@@ -26,15 +25,16 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN npm ci
+RUN npx remotion browser ensure
 
 COPY . .
 
 ENV NODE_ENV=production
-ENV REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
 
 RUN npm run build
 
 EXPOSE 3001
 
 CMD ["npm", "run", "worker"]
+
 
