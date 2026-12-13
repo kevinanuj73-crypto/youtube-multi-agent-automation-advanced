@@ -130,6 +130,7 @@ const server = http.createServer(async (req, res) => {
     streaming = true;
     stream.pipe(res);
   } catch (error) {
+    console.error("Remotion render failed:", error);
     if (outputPath) {
       fs.promises.unlink(outputPath).catch(() => {});
     }
