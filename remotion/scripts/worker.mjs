@@ -15,7 +15,6 @@ const root = path.resolve(
 
 const port = Number(process.env.PORT || 3001);
 const token = process.env.REMOTION_WORKER_TOKEN;
-const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE;
 const serveUrl = path.join(root, "build");
 
 if (!token) {
@@ -87,15 +86,10 @@ const server = http.createServer(async (req, res) => {
       `short-${crypto.randomUUID()}.mp4`
     );
 
-    const browserOptions = browserExecutable
-      ? { browserExecutable }
-      : {};
-
     const composition = await selectComposition({
       serveUrl,
       id: "HindiShort",
       inputProps: spec,
-      ...browserOptions,
     });
 
     await renderMedia({
@@ -105,7 +99,8 @@ const server = http.createServer(async (req, res) => {
       outputLocation: outputPath,
       inputProps: spec,
       concurrency: 1,
-      ...browserOptions,
+      disallowParallelEncoding: true,
+      scale: 2 / 3,
     });
 
     const stat = fs.statSync(outputPath);
